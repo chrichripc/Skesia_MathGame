@@ -1,0 +1,42 @@
+{
+  "gameWidth": {
+    "value": 768,
+    "type": "number",
+    "description": "Game canvas width for portrait mode"
+  },
+  "gameHeight": {
+    "value": 1152,
+    "type": "number",
+    "description": "Game canvas height for portrait mode"
+  },
+  "playerSpeed": {
+    "value": 300,
+    "type": "number",
+    "description": "Player movement speed in Math Runner"
+  },
+  "jumpPower": {
+    "value": 600,
+    "type": "number",
+    "description": "Player jump force in Math Runner"
+  },
+  "gravity": {
+    "value": 800,
+    "type": "number",
+    "description": "Gravity force in Math Runner"
+  },
+  "obstacleSpeed": {
+    "value": 200,
+    "type": "number",
+    "description": "Speed of obstacles moving towards player"
+  },
+  "quizTimeLimit": {
+    "value": 10,
+    "type": "number",
+    "description": "Time limit per question in Quiz Éclair (seconds)"
+  },
+  "totalQuestions": {
+    "value": 10,
+    "type": "number",
+    "description": "Total number of questions in Quiz Éclair"
+  }
+}

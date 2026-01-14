@@ -1,0 +1,548 @@
+{
+  "animation_json": {
+    "files": [
+      {
+        "url": "assets/animations.json",
+        "type": "animation",
+        "key": "animations"
+      }
+    ]
+  },
+  "fonts": {
+    "files": [
+      {
+        "url": "assets/fronts/supercell-magic_0.ttf",
+        "type": "font",
+        "key": "SupercellMagic",
+        "fontType": "opentype"
+      }
+    ]
+  },
+  "backgrounds": {
+    "files": [
+      {
+        "type": "image",
+        "key": "skesia_background",
+        "url": "https://cdn-game-mcp.gambo.ai/c159b5f4-66e3-4a3f-9a0d-be6eb8618aa9/images/skesia_background.png"
+      },
+      {
+        "type": "image",
+        "key": "forest_background",
+        "url": "https://cdn-game-mcp.gambo.ai/93fb56ea-ba18-4ac3-946f-9c7469df7599/images/forest_background.png"
+      },
+      {
+        "type": "image",
+        "key": "mountain_background",
+        "url": "https://cdn-game-mcp.gambo.ai/486589a0-120b-4b6e-8eaa-dab0e97563d3/images/mountain_background.png"
+      },
+      {
+        "type": "image",
+        "key": "desert_background",
+        "url": "https://cdn-game-mcp.gambo.ai/5ab95a2e-5ef3-4ce9-a409-12e12f515239/images/desert_background.png"
+      },
+      {
+        "type": "image",
+        "key": "night_background",
+        "url": "https://cdn-game-mcp.gambo.ai/b6e54548-855f-4200-b233-d2968a8ef3c2/images/night_background.png"
+      },
+      {
+        "type": "image",
+        "key": "magic_background",
+        "url": "https://cdn-game-mcp.gambo.ai/42b87b93-c9f9-4774-a0b3-41003bfde9cb/images/magic_background.png"
+      },
+      {
+        "type": "image",
+        "key": "sky_background",
+        "url": "https://cdn-game-mcp.gambo.ai/404daa8b-bc37-4af4-8d7d-c5c0d8abecdf/images/sky_background.png"
+      }
+    ]
+  },
+  "ui_images": {
+    "files": [
+      {
+        "type": "image",
+        "key": "skesia_game_title",
+        "url": "https://cdn-game-mcp.gambo.ai/dc990184-6482-4dd2-af0d-b56ad443768e/images/skesia_game_title.png"
+      },
+      {
+        "type": "image",
+        "key": "wooden_button",
+        "url": "https://cdn-game-mcp.gambo.ai/fc208c96-35cf-474f-9a19-8b017fb454b6/images/wooden_button.png"
+      },
+      {
+        "type": "image",
+        "key": "math_runner_icon",
+        "url": "https://cdn-game-mcp.gambo.ai/dc7d1a9f-0c95-440a-8570-1afef8ca0e9b/images/math_runner_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "quiz_icon",
+        "url": "https://cdn-game-mcp.gambo.ai/339b5549-e989-406b-a9c7-352cca6dab5b/images/quiz_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "flappy_fox_icon",
+        "url": "https://cdn-game-mcp.gambo.ai/685797d4-5a53-4ee1-90ba-8b218622d0cc/images/flappy_fox_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "flappy_math_fox_logo",
+        "url": "https://cdn-game-mcp.gambo.ai/a71c1c84-b4c8-4560-abb5-08f742c524c0/images/flappy_math_fox_logo.png"
+      },
+      {
+        "type": "image",
+        "key": "math_runner_logo",
+        "url": "https://cdn-game-mcp.gambo.ai/3ed4efd0-d2c8-437d-a664-b86062fb8245/images/math_runner_logo.png"
+      },
+      {
+        "type": "image",
+        "key": "quiz_eclair_logo",
+        "url": "https://cdn-game-mcp.gambo.ai/2afe4e5b-7fe6-4856-bc80-5522b43787d5/images/quiz_eclair_logo.png"
+      },
+      {
+        "type": "image",
+        "key": "flappy_victory_screen",
+        "url": "https://cdn-game-mcp.gambo.ai/28f43257-839b-4c3c-80b2-283f63343295/images/flappy_victory_screen.png"
+      },
+      {
+        "type": "image",
+        "key": "flappy_game_over_screen",
+        "url": "https://cdn-game-mcp.gambo.ai/9108dfad-6584-421c-9cdb-55326e512eeb/images/flappy_game_over_screen.png"
+      },
+      {
+        "type": "image",
+        "key": "number_display_panel",
+        "url": "https://cdn-game-mcp.gambo.ai/a2a28565-65e6-4714-8aa1-80c6af165a25/images/number_display_panel.png"
+      },
+      {
+        "type": "image",
+        "key": "button_green",
+        "url": "https://cdn-game-mcp.gambo.ai/55f18b5e-0217-40c7-81b5-e22802281078/images/button_green.png"
+      },
+      {
+        "type": "image",
+        "key": "button_orange",
+        "url": "https://cdn-game-mcp.gambo.ai/20ae654c-4c3d-491e-85a8-533b416baff1/images/button_orange.png"
+      },
+      {
+        "type": "image",
+        "key": "button_gray",
+        "url": "https://cdn-game-mcp.gambo.ai/97cab843-e438-4561-89a3-63e24e012fac/images/button_gray.png"
+      },
+      {
+        "type": "image",
+        "key": "button_purple",
+        "url": "https://cdn-game-mcp.gambo.ai/af5bf63e-b8da-4b5c-9d61-7d420206dd05/images/button_purple.png"
+      },
+      {
+        "type": "image",
+        "key": "button_pink",
+        "url": "https://cdn-game-mcp.gambo.ai/327f6a61-49d0-47e8-95e2-2ad474ae7f3e/images/button_pink.png"
+      },
+      {
+        "type": "image",
+        "key": "button_red",
+        "url": "https://cdn-game-mcp.gambo.ai/b454afec-88ee-4c3f-bc55-dbe557e24e67/images/button_red.png"
+      },
+      {
+        "type": "image",
+        "key": "memory_math_logo",
+        "url": "https://cdn-game-mcp.gambo.ai/85fbdb58-62e8-4121-ba75-2a9ba53a12c8/images/memory_math_logo.png"
+      },
+      {
+        "type": "image",
+        "key": "memory_math_icon",
+        "url": "https://cdn-game-mcp.gambo.ai/256a3e13-e907-4cb1-bcb6-62792a667944/images/memory_math_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "memory_card_back",
+        "url": "https://cdn-game-mcp.gambo.ai/586932fe-6e55-4478-a478-b15f2cd26f1b/images/memory_card_back.png"
+      },
+      {
+        "type": "image",
+        "key": "dart_math_logo",
+        "url": "https://cdn-game-mcp.gambo.ai/0a4e9621-0d7b-4281-b016-5872ff2db954/images/dart_math_logo.png"
+      },
+      {
+        "type": "image",
+        "key": "dart_math_icon",
+        "url": "https://cdn-game-mcp.gambo.ai/7d08c1d7-d8fc-4237-8a27-674885948e8c/images/dart_math_icon.png"
+      },
+      {
+        "type": "image",
+        "key": "dart_target",
+        "url": "https://cdn-game-mcp.gambo.ai/671334fa-257b-49f4-86f9-d45b0f1d7480/images/dart_target.png"
+      },
+      {
+        "type": "image",
+        "key": "dart_arrow",
+        "url": "https://cdn-game-mcp.gambo.ai/260feda2-fbba-4784-9130-4538d7c313ac/images/dart_arrow.png"
+      }
+    ]
+  },
+  "obstacles": {
+    "files": [
+      {
+        "type": "image",
+        "key": "obstacle_book",
+        "url": "https://cdn-game-mcp.gambo.ai/0584313c-3fae-48ce-bb2f-ff9ce40eb863/images/obstacle_book.png"
+      },
+      {
+        "type": "image",
+        "key": "obstacle_calculator",
+        "url": "https://cdn-game-mcp.gambo.ai/17b2ac03-fb85-4684-8902-9170ed59b795/images/obstacle_calculator.png"
+      },
+      {
+        "type": "image",
+        "key": "obstacle_plus",
+        "url": "https://cdn-game-mcp.gambo.ai/a411539e-4e16-404f-834e-598d8fda688c/images/obstacle_plus.png"
+      },
+      {
+        "type": "image",
+        "key": "obstacle_minus",
+        "url": "https://cdn-game-mcp.gambo.ai/3425d573-6d5f-48eb-91fc-402b9e92412a/images/obstacle_minus.png"
+      },
+      {
+        "type": "image",
+        "key": "obstacle_multiply",
+        "url": "https://cdn-game-mcp.gambo.ai/3f828751-d001-45fe-82b9-a1e748fde62b/images/obstacle_multiply.png"
+      }
+    ]
+  },
+  "ground_tiles": {
+    "files": [
+      {
+        "type": "image",
+        "key": "forest_ground_tile",
+        "url": "https://cdn-game-mcp.gambo.ai/35744767-88c9-46f5-9f75-7f15f3717fe8/images/forest_ground_tile.png"
+      },
+      {
+        "type": "image",
+        "key": "mountain_ground_tile",
+        "url": "https://cdn-game-mcp.gambo.ai/1e3c7e5c-e4f7-4c2a-a9a8-58b7ffcd6b72/images/mountain_ground_tile.png"
+      },
+      {
+        "type": "image",
+        "key": "desert_ground_tile",
+        "url": "https://cdn-game-mcp.gambo.ai/02b430b9-23bc-41fd-a9e5-1645813f09e5/images/desert_ground_tile.png"
+      },
+      {
+        "type": "image",
+        "key": "night_ground_tile",
+        "url": "https://cdn-game-mcp.gambo.ai/38a4a880-1b10-47ad-a457-67c29e495115/images/night_ground_tile.png"
+      },
+      {
+        "type": "image",
+        "key": "magic_ground_tile",
+        "url": "https://cdn-game-mcp.gambo.ai/140ba9cf-484f-4ea9-8564-60d4a61f4bcc/images/magic_ground_tile.png"
+      }
+    ]
+  },
+  "platforms": {
+    "files": [
+      {
+        "type": "image",
+        "key": "stable_platform",
+        "url": "https://cdn-game-mcp.gambo.ai/bfbab0d4-49a5-4694-b966-fe69b15628b7/images/stable_platform.png"
+      }
+    ]
+  },
+  "characters": {
+    "files": [
+      {
+        "type": "image",
+        "key": "fyx_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/52f60e30-a5af-4402-b0d1-6b663713d65f/animations/skesia_new_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/c254cd61-4c24-4deb-b532-ca000a0654c4/animations/skesia_new_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/f6bbe216-2c61-456a-bb89-2a9001828650/animations/skesia_new_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/393e2549-5327-4d4e-bb4f-240d7ed040d8/animations/skesia_new_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "flying_fox_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/bf518418-58f8-4ddb-a4ba-633896f70151/animations/flying_fox_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "flying_fox_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/4d370a5a-ed53-41d9-8232-ebc7da2419ad/animations/flying_fox_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "cloud_decoration",
+        "url": "https://cdn-game-mcp.gambo.ai/2dbebd44-07ad-4cb5-8f1b-e39772e3257f/images/cloud_decoration.png"
+      },
+      {
+        "type": "image",
+        "key": "math_wall_base",
+        "url": "https://cdn-game-mcp.gambo.ai/6d4128bf-7929-4ad4-a6ac-997d6ba14f3a/images/math_wall_base.png"
+      },
+      {
+        "type": "image",
+        "key": "flappy_wall_segment",
+        "url": "https://cdn-game-mcp.gambo.ai/52af713d-6cc6-4f48-ac78-bbd41b2a9fb4/images/flappy_wall_segment.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/9cfbfbc4-b8fa-4213-8484-e8dca62141a6/animations/fyx_golden_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/9bdcf712-548b-428f-aae1-e691d153747f/animations/fyx_golden_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/56944859-d459-4369-ba4a-2205f913a4e3/animations/fyx_golden_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/53af4585-9b2e-4805-ab91-98d0fa5bd4ac/animations/fyx_golden_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/943138f1-a227-4925-9370-01083f6b66d2/animations/fyx_ice_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/af42eb7c-69bd-4b4f-b0c0-8c32c4a8ac5c/animations/fyx_ice_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/ebaa690a-fdb0-4f98-92dd-97be3fa0e051/animations/fyx_ice_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/61e452bb-6b8b-45a6-93fd-f3692c3082ef/animations/fyx_ice_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/4fd00da8-eb1a-451a-bd03-870d9a9ad9cd/animations/fyx_fire_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/4de874d3-db07-48a5-bfc9-61724098dbc3/animations/fyx_fire_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/e09c5330-cd8c-48d0-baa4-7006d7cf263b/animations/fyx_fire_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/0a1128ec-53d7-46ec-a25e-ce92a48ef708/animations/fyx_fire_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/5b44c706-e57f-4929-a200-bf300cacca4a/animations/fyx_rainbow_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/3173762d-5db5-4c86-894b-024fd58ac937/animations/fyx_rainbow_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/4f6cc84f-9da1-4879-b960-0e53c42b241d/animations/fyx_rainbow_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/86073ab1-49a4-46a4-9ffe-baf0e6a720a1/animations/fyx_rainbow_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_idle_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/f58379c3-8f39-4722-babd-0403fd662f5b/animations/fyx_space_idle_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_idle_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/84572425-d348-4c11-80fe-e3662f24be59/animations/fyx_space_idle_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_run_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/dd817337-22ab-430b-882a-b4f297eb3de2/animations/fyx_space_run_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_run_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/25a59e80-83ce-4617-99b6-e9e8d3b87933/animations/fyx_space_run_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/324ac8d9-21bd-453c-a064-e9f910c1ec7a/animations/fyx_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/2c7eb618-d7f9-41f8-ad11-19f676e4b70c/animations/fyx_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/7e855125-0676-471f-a059-1b87898a75a0/animations/fyx_golden_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_golden_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/19b6f004-9de1-441a-8172-ca200545b94a/animations/fyx_golden_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/08103d74-edcc-4bbf-9beb-5575109c9efb/animations/fyx_ice_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_ice_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/801bd400-ef4a-4562-8aa2-1422ad3e33fa/animations/fyx_ice_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/8dd02c8a-86a9-4d76-ba16-a6d4868580dd/animations/fyx_fire_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_fire_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/d74f706e-cd22-4bae-9939-70d433b4f783/animations/fyx_fire_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/63c48afb-f2ae-4a9b-a8e8-114c420aa99c/animations/fyx_rainbow_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_rainbow_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/2cc57bb3-95ac-4362-a465-be8389964c0d/animations/fyx_rainbow_fly_R/frame_2.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_fly_frame1",
+        "url": "https://cdn-game-mcp.gambo.ai/5f19b409-44f6-49fa-9345-6d5a706a7db9/animations/fyx_space_fly_R/frame_1.png"
+      },
+      {
+        "type": "image",
+        "key": "fyx_space_fly_frame2",
+        "url": "https://cdn-game-mcp.gambo.ai/f4e860c9-222e-4493-85ec-63d0c7acf81a/animations/fyx_space_fly_R/frame_2.png"
+      }
+    ]
+  },
+  "sound_effects": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "ui_click",
+        "url": "https://cdn-game-mcp.gambo.ai/6784ea7e-7e4b-4026-8455-64434e531ee0/sound_effects/ui_click.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "victory_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/b1ab8512-6597-4df0-9d94-26aa9dcc611a/sound_effects/victory_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "jump_sound",
+        "url": "https://cdn-game-mcp.gambo.ai/999d926b-eb46-4308-9a13-7f073ef805f9/sound_effects/jump_sound.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "wrong_answer",
+        "url": "https://cdn-game-mcp.gambo.ai/dc7975ed-26f4-44ad-a85a-882acdc6752a/sound_effects/wrong_answer.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "wing_flap",
+        "url": "https://cdn-game-mcp.gambo.ai/321ff3f9-4101-4634-b2fa-9a53eab544f1/sound_effects/wing_flap.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "correct_answer",
+        "url": "https://cdn-game-mcp.gambo.ai/cc4d335d-b215-4d6e-a640-312728431517/sound_effects/correct_answer.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "wrong_collision",
+        "url": "https://cdn-game-mcp.gambo.ai/d9e06ab8-c3c5-488c-a8e4-abf1e9a1f947/sound_effects/wrong_collision.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "card_flip",
+        "url": "https://cdn-game-mcp.gambo.ai/b3e9ee31-1e43-4818-bd80-f0fe3f115bf7/sound_effects/card_flip.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "match_success",
+        "url": "https://cdn-game-mcp.gambo.ai/06230947-354f-4b0f-98c2-b70a7ad7cabb/sound_effects/match_success.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "match_fail",
+        "url": "https://cdn-game-mcp.gambo.ai/979be7f6-c40e-43d6-845a-990e9860cd9e/sound_effects/match_fail.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "dart_throw",
+        "url": "https://cdn-game-mcp.gambo.ai/35d2d5fa-3728-4ab8-a235-371f73296100/sound_effects/dart_throw.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "dart_hit_correct",
+        "url": "https://cdn-game-mcp.gambo.ai/c66d4373-fe3b-461c-b7e0-276bd7fb50b1/sound_effects/dart_hit_correct.mp3"
+      },
+      {
+        "type": "audio",
+        "key": "dart_hit_wrong",
+        "url": "https://cdn-game-mcp.gambo.ai/9b57ffba-5b21-44aa-acf3-9ea39a38efe7/sound_effects/dart_hit_wrong.mp3"
+      }
+    ]
+  },
+  "background_musics": {
+    "files": [
+      {
+        "type": "audio",
+        "key": "main_theme",
+        "url": "https://cdn-game-mcp.gambo.ai/b3e1f201-7058-4696-b6a5-5678c1a153b8/music/main_theme.wav"
+      },
+      {
+        "type": "audio",
+        "key": "flappy_theme",
+        "url": "https://cdn-game-mcp.gambo.ai/b60c2f71-2ab0-4c1d-9671-bc1e0a862227/music/flappy_theme.wav"
+      }
+    ]
+  },
+  "meta": {
+    "app": "Gambo AI",
+    "version": 1,
+    "showAllFilesInBlocks": false
+  }
+}
