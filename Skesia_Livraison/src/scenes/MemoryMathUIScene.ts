@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import * as utils from '../utils';
 import type { GameEndData } from './GameEndScene';
 import { GameDataManager } from '../GameDataManager';
+import { UserManager } from '../UserManager';
+import { LeaderboardService } from '../LeaderBoardService';
 
 export class MemoryMathUIScene extends Phaser.Scene {
   // Éléments d'interface utilisateur
@@ -141,13 +143,13 @@ export class MemoryMathUIScene extends Phaser.Scene {
     });
 
     // Écouter la fin de la partie
-    this.gameScene.events.on('gameComplete', (data: {
+    this.gameScene.events.on('gameComplete', async (data: {
       score: number;
       time: number;
       moves: number;
       coins: number;
     }) => {
-      this.showVictoryScreen(data);
+      await this.showVictoryScreen(data);
     });
   }
 
@@ -174,7 +176,7 @@ export class MemoryMathUIScene extends Phaser.Scene {
     }
   }
 
-  showVictoryScreen(data: { score: number; time: number; moves: number; coins: number }): void {
+  async showVictoryScreen(data: { score: number; time: number; moves: number; coins: number }): Promise<void> {
     // Arrêter la musique de fond
     const gameScene = this.gameScene as any;
     if (gameScene.backgroundMusic) {
@@ -187,12 +189,22 @@ export class MemoryMathUIScene extends Phaser.Scene {
       memoryUI.remove();
     }
 
-    // Lancer la scène de fin de jeu unifiée
     // Mettre à jour les statistiques et le meilleur score
     GameDataManager.incrementGamesPlayed();
     if (data.score > 0) {
       GameDataManager.updateHighScore('memory', data.score);
     }
+
+    // Soumettre le score au leaderboard
+    const username = UserManager.getCurrentUser()?.username || "guest";
+    await LeaderboardService.submitRun({
+      username,
+      mode: "memory",
+      score: data.score,
+      correctAnswers: 0
+    });
+
+    // Lancer la scène de fin de jeu unifiée
 
     const gameEndData: GameEndData = {
       gameName: 'Memory Math',

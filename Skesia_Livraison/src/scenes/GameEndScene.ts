@@ -169,11 +169,11 @@ export class GameEndScene extends Phaser.Scene {
     const borderColor = isVictory ? 'border-purple-400' : 'border-red-400';
 
     // Détermine la clé de leaderboard selon la clé de scène
-    let leaderboardKey: 'quiz' | 'mathrunner' | 'flappy' | 'dart' | 'memory' | null = null;
+    let leaderboardKey: 'quiz' | 'mathrunner' | 'flappy' | 'darts' | 'memory' | null = null;
     if (this.gameEndData.gameSceneKey === 'QuizScene') leaderboardKey = 'quiz';
     else if (this.gameEndData.gameSceneKey === 'MathRunnerScene') leaderboardKey = 'mathrunner';
     else if (this.gameEndData.gameSceneKey === 'FlappyGameScene') leaderboardKey = 'flappy';
-    else if (this.gameEndData.gameSceneKey === 'DartMathScene') leaderboardKey = 'dart';
+    else if (this.gameEndData.gameSceneKey === 'DartMathScene') leaderboardKey = 'darts';
     else if (this.gameEndData.gameSceneKey === 'MemoryMathScene') leaderboardKey = 'memory';
 
     const uiHTML = `

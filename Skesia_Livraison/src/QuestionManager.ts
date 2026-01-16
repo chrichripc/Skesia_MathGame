@@ -22,8 +22,8 @@ export class QuestionManager {
   private category: string = "mix";
   private format: string = "normal";
 
-  // Clé API Gemini (ne devrait pas être stockée côté client en production réelle)
-  private readonly API_KEY = 'AIzaSyAwlGqXz6NFwBswIwJmrTnEylFlcu19xFE';
+  // Clé API Gemini (stockée en variable d'environnement en production)
+  private readonly API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
   private readonly API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${this.API_KEY}`;
 
   private constructor() { }
@@ -92,6 +92,10 @@ export class QuestionManager {
       case "darts":
         return { category: "arith", format: "normal" };
 
+      case "FlappyGameScene":
+      case "flappy":
+        return { category: "arith", format: "short" }; 
+
       case "MemoryMathScene":
       case "memory":
         return { category: "arith", format: "short" };
@@ -121,7 +125,11 @@ export class QuestionManager {
         })
       });
 
-      if (!response.ok) throw new Error("Erreur serveur LLM");
+     if (!response.ok) {
+  const errText = await response.text();
+  throw new Error(`LLM server error ${response.status}: ${errText}`);
+}
+
 
       const data = await response.json();
       const newQuestions = data.questions || [];

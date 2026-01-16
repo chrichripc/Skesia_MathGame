@@ -185,9 +185,12 @@ class GameDataManagerClass {
   /**
    * Récupère le classement depuis l'API Vercel KV
    */
-  async getLeaderboard(game: 'quiz' | 'mathrunner' | 'flappy' | 'dart' | 'memory'): Promise<{ username: string; score: number }[]> {
+  async getLeaderboard(game: 'quiz' | 'mathrunner' | 'flappy' | 'darts' | 'memory'): Promise<{ username: string; score: number }[]> {
     try {
-      const response = await fetch(`/api/leaderboard?game=${game}`);
+      const gameKey = `${game}_score`;
+      // En dev: Vite proxy redirige /api vers http://localhost:3000
+      // En prod: utilise le chemin relatif /api
+      const response = await fetch(`/api/leaderboard?game=${gameKey}`);
       if (response.ok) {
         return await response.json();
       }
@@ -202,7 +205,7 @@ class GameDataManagerClass {
   /**
    * Sauvegarde le score localement ET l'envoie au cloud
    */
-  updateHighScore(game: 'quiz' | 'mathrunner' | 'flappy' | 'dart' | 'memory', score: number): boolean {
+  updateHighScore(game: 'quiz' | 'mathrunner' | 'flappy' | 'darts' | 'memory', score: number): boolean {
     const stats = this.getStats();
     let isNewHighScore = false;
 
@@ -225,7 +228,7 @@ class GameDataManagerClass {
           isNewHighScore = true;
         }
         break;
-      case 'dart':
+      case 'darts':
         if (score > stats.highScoreDart) {
           stats.highScoreDart = score;
           isNewHighScore = true;
@@ -243,41 +246,22 @@ class GameDataManagerClass {
       this.setStats(stats);
     }
 
-    // On synchronise TOUJOURS le meilleur score vers le cloud
+    // Les scores sont synchronisés via LeaderboardService.submitRun() directement dans les scènes
     // (Le serveur Redis gère le 'GT' - Greater Than - donc pas de risque d'écraser avec un score plus bas)
-    // Cela permet de peupler la base de données avec les records locaux existants.
     let scoreToSend = score;
     switch (game) {
       case 'quiz': scoreToSend = stats.highScoreQuiz; break;
       case 'mathrunner': scoreToSend = stats.highScoreMathRunner; break;
       case 'flappy': scoreToSend = stats.highScoreFlappy; break;
-      case 'dart': scoreToSend = stats.highScoreDart; break;
+      case 'darts': scoreToSend = stats.highScoreDart; break;
       case 'memory': scoreToSend = stats.highScoreMemory; break;
     }
-    this.syncScoreToCloud(game, scoreToSend);
 
     return isNewHighScore;
   }
 
-  async syncScoreToCloud(game: string, score: number) {
-    const user = UserManager.getCurrentUser();
-    if (!user) return;
-
-    try {
-      await fetch('/api/leaderboard', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          game,
-          username: user.username,
-          score
-        })
-      });
-      console.log(`☁️ Score synchronisé : ${score} pour ${user.username}`);
-    } catch (e) {
-      console.error("Erreur sync cloud", e);
-    }
-  }
+  // Synchronisation des scores via LeaderboardService (ne plus utiliser cette méthode)
+  // À la place, utiliser LeaderboardService.submitRun() directement dans les scènes
 
   /**
    * Synchronise tous les scores locaux existants vers le cloud.
@@ -285,7 +269,7 @@ class GameDataManagerClass {
    */
   async syncAllLocalScoresToCloud() {
     const stats = this.getStats();
-    const games = ['quiz', 'mathrunner', 'flappy', 'dart', 'memory'];
+    const games = ['quiz', 'mathrunner', 'flappy', 'darts', 'memory'];
 
     for (const game of games) {
       let score = 0;
@@ -293,13 +277,12 @@ class GameDataManagerClass {
         case 'quiz': score = stats.highScoreQuiz; break;
         case 'mathrunner': score = stats.highScoreMathRunner; break;
         case 'flappy': score = stats.highScoreFlappy; break;
-        case 'dart': score = stats.highScoreDart; break;
+        case 'darts': score = stats.highScoreDart; break;
         case 'memory': score = stats.highScoreMemory; break;
       }
 
-      if (score > 0) {
-        await this.syncScoreToCloud(game, score);
-      }
+      // Les scores sont synchronisés via LeaderboardService.submitRun() directement dans les scènes
+      // On ne synchronise plus ici
     }
   }
 

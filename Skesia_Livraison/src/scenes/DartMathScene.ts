@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import * as utils from '../utils';
 import { GameDataManager } from '../GameDataManager';
 import { QuestionManager } from '../QuestionManager';
+import { UserManager } from '../UserManager';
+import { LeaderboardService } from '../LeaderBoardService';
 
 // Interface de données de cible
 interface TargetData {
@@ -449,7 +451,7 @@ export class DartMathScene extends Phaser.Scene {
     this.targets = [];
   }
 
-  onGameOver(completed: boolean): void {
+  async onGameOver(completed: boolean): Promise<void> {
     this.gameOver = true;
 
     // Arrêter le minuteur
@@ -460,6 +462,16 @@ export class DartMathScene extends Phaser.Scene {
     // Calculer les pièces gagnées
     const coinsEarned = GameDataManager.calculateDartMathCoins(this.score, this.currentRound, this.lives);
     GameDataManager.addCoins(coinsEarned);
+
+    const username = UserManager.getCurrentUser()?.username || "guest";
+
+    await LeaderboardService.submitRun({
+      username,
+      mode: "darts",
+      score: this.score,
+      correctAnswers: this.correctAnswersCount
+    });
+
 
     // Émettre l'événement de fin de partie
     this.events.emit('gameOver', {

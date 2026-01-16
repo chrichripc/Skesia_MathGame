@@ -4,6 +4,8 @@ import { FyxCharacter } from './FyxCharacter';
 import * as gameConfig from '../gameConfig.json';
 import { GameDataManager } from '../GameDataManager';
 import { QuestionManager } from '../QuestionManager';
+import { UserManager } from '../UserManager';
+import { LeaderboardService } from '../LeaderBoardService';
 import type { GameEndData } from './GameEndScene';
 
 interface MathQuestion {
@@ -500,7 +502,7 @@ export class MathRunnerScene extends Phaser.Scene {
     this.showGameOverModal();
   }
 
-  showGameOverModal(): void {
+  async showGameOverModal(): Promise<void> {
     // Calcul du total des pièces gagnées via GameDataManager
     const totalCoinsEarned = GameDataManager.calculateMathRunnerCoins(
       this.distance,
@@ -516,6 +518,15 @@ export class MathRunnerScene extends Phaser.Scene {
     GameDataManager.incrementGamesPlayed();
     GameDataManager.addCorrectAnswers(this.correctAnswersCount);
     GameDataManager.updateHighScore('mathrunner', Math.floor(this.distance));
+
+    const username = UserManager.getCurrentUser()?.username || "guest";
+
+    await LeaderboardService.submitRun({
+      username,
+      mode: "mathrunner",
+      score: Math.floor(this.distance),
+      correctAnswers: this.correctAnswersCount
+    });
 
     // Arrêt de la musique de fond
     if (this.backgroundMusic) {

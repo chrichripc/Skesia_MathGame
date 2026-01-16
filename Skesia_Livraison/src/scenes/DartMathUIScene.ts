@@ -281,7 +281,7 @@ export class DartMathUIScene extends Phaser.Scene {
     GameDataManager.incrementGamesPlayed();
     GameDataManager.addCorrectAnswers(data.correctCount);
     if (data.score > 0) {
-      GameDataManager.updateHighScore('dart', data.score);
+      GameDataManager.updateHighScore('darts', data.score);
     }
 
     const gameEndData: GameEndData = {

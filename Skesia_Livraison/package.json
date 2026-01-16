@@ -14,6 +14,8 @@
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@vercel/kv": "^3.0.0",
+    "experss": "^0.0.1-security",
+    "express": "^5.2.1",
     "phaser": "3.90.0",
     "phaser3-rex-plugins": "^1.80.16"
   },

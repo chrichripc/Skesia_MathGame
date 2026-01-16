@@ -3,7 +3,10 @@ import * as utils from '../utils';
 import * as gameConfig from '../gameConfig.json';
 import { GameDataManager } from '../GameDataManager';
 import { QuestionManager } from '../QuestionManager';
+import { UserManager } from '../UserManager';
 import type { GameEndData } from './GameEndScene';
+import { LeaderboardService } from "../LeaderBoardService.ts";
+
 
 interface QuizQuestion {
   question: string;
@@ -331,7 +334,7 @@ export class QuizScene extends Phaser.Scene {
     this.showResultsModal();
   }
 
-  showResultsModal(): void {
+  async showResultsModal(): Promise<void> {
     // Calcul des pièces gagnées
     const avgResponseTime = this.correctAnswers > 0
       ? this.totalResponseTime / this.correctAnswers
@@ -350,6 +353,15 @@ export class QuizScene extends Phaser.Scene {
     GameDataManager.incrementGamesPlayed();
     GameDataManager.updateHighScore('quiz', this.score);
 
+    const username = UserManager.getCurrentUser()?.username || "guest";
+
+    await LeaderboardService.submitRun({
+      username,
+      mode: "quiz",
+      score: this.score,
+      correctAnswers: this.correctAnswers
+    });
+  
     // Arrêt de la musique de fond
     if (this.backgroundMusic) {
       this.backgroundMusic.stop();

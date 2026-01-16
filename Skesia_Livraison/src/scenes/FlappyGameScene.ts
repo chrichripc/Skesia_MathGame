@@ -5,7 +5,10 @@ import * as gameConfig from '../gameConfig.json';
 import * as utils from '../utils';
 import { GameDataManager } from '../GameDataManager';
 import { QuestionManager } from '../QuestionManager';
+import { UserManager } from '../UserManager';
+import { LeaderboardService } from '../LeaderBoardService';
 import type { GameEndData } from './GameEndScene';
+
 
 interface MathQuestion {
   question: string;
@@ -54,6 +57,9 @@ export class FlappyGameScene extends Phaser.Scene {
 
   create(): void {
     console.log('FlappyGameScene create() commencé');
+
+    // Définir le mode pour obtenir des questions courtes en arithmétique
+    QuestionManager.getInstance().setMode('flappy');
 
     // Définir les limites du monde
     this.physics.world.setBounds(0, 0, gameConfig.gameWidth.value, gameConfig.gameHeight.value);
@@ -380,7 +386,8 @@ export class FlappyGameScene extends Phaser.Scene {
       this.debugGraphics.lineStyle(2, 0xff8800);
       for (const gapInfo of column.allGapInfos) {
         if (!gapInfo.isCorrect) {
-          this.debugGraphics.strokeRect(column.x, gapInfo.topY, column.wallWidth, column.gapHeight);
+          const gapHeight = column.gapHeights[gapInfo.position];
+          this.debugGraphics.strokeRect(column.x, gapInfo.topY, column.wallWidth, gapHeight);
         }
       }
 
@@ -388,7 +395,8 @@ export class FlappyGameScene extends Phaser.Scene {
       this.debugGraphics.lineStyle(2, 0x00ff00);
       for (const gapInfo of column.allGapInfos) {
         if (gapInfo.isCorrect) {
-          this.debugGraphics.strokeRect(column.x, gapInfo.topY, column.wallWidth, column.gapHeight);
+          const gapHeight = column.gapHeights[gapInfo.position];
+          this.debugGraphics.strokeRect(column.x, gapInfo.topY, column.wallWidth, gapHeight);
         }
       }
     }
@@ -499,7 +507,7 @@ export class FlappyGameScene extends Phaser.Scene {
     }
   }
 
-  endGame(): void {
+  async endGame(): Promise<void> {
     console.log('Fin de partie ! Score final :', this.score);
 
     this.gameOver = true;
@@ -514,6 +522,15 @@ export class FlappyGameScene extends Phaser.Scene {
     GameDataManager.incrementGamesPlayed();
     GameDataManager.addCorrectAnswers(this.score);
     GameDataManager.updateHighScore('flappy', this.score);
+
+    // Soumettre le score au leaderboard
+    const username = UserManager.getCurrentUser()?.username || "guest";
+    await LeaderboardService.submitRun({
+      username,
+      mode: "flappy",
+      score: this.score,
+      correctAnswers: this.score
+    });
 
     // Tuer le renard
     this.fox.die();

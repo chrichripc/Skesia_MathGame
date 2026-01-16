@@ -92,7 +92,7 @@ export class DartMathInstructionsScene extends Phaser.Scene {
   }
 
   async updateLeaderboard(): Promise<void> {
-    const scores = await GameDataManager.getLeaderboard('dart');
+    const scores = await GameDataManager.getLeaderboard('darts');
     const container = document.getElementById('leaderboard-content');
 
     if (container) {

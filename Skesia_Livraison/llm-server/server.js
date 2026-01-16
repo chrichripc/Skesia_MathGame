@@ -102,9 +102,13 @@ Qualité des wrongChoices (TRÈS IMPORTANT):
 - Doivent sembler plausibles: erreurs fréquentes (ex: inversion, off-by-one, oubli de priorité, confusion ×/+, mauvaise étape de suite).
 - Pas juste answer±1 tout le temps. Varie.
 
-Répartition:
-- Si category="mix": mélange les types (équilibré, pas 80% arith).
-- Si category="sequence": ne renvoie QUE des questions type sequence, etc.
+RÈGLE ABSOLUE (OBLIGATOIRE):
+- Si category = "arith" → NE GÉNÈRE QUE des questions de type arith
+- Si category = "sequence" → NE GÉNÈRE QUE des questions de type sequence
+- Si category = "fill" → NE GÉNÈRE QUE des questions de type fill
+- Si category = "compare" → NE GÉNÈRE QUE des questions de type compare
+- Si category = "mix" → mélange équilibré des types
+Toute question hors catégorie est INTERDITE.
 
 Renvoie uniquement un JSON valide.
 `;

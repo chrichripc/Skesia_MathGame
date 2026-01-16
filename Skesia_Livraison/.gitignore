@@ -11,7 +11,8 @@ node_modules
 dist
 dist-ssr
 *.local
-
+.env
+.env.*.local
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -27,3 +28,9 @@ dist-ssr
 .backup
 
 .vercel
+.vercel
+.env*.local
+
+# Dev server (local development only)
+dev-server.js
+node_modules/express
